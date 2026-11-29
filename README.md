@@ -1,10 +1,10 @@
 # Omar Hossam — Graphic Design Portfolio
 
-**Graphic Designer | Advertising, Photoshop Compositing, Product Visuals & Print Design**
+**Graphic Designer | Advertising Design · Photoshop Compositing · Product Visuals · Print**
 
-I create visual design work focused on strong composition, clear visual communication, and practical execution. My work spans advertising concepts, product visuals, photo manipulation, editorial layouts, and production-aware artwork.
+I create visual design work built around strong composition, clear communication, and purposeful visual storytelling. My portfolio includes advertising concepts, product visuals, photo manipulation, posters, and editorial and print layouts.
 
-🌐 **[Live Portfolio](https://omarhossam67p-ctrl.github.io/)** · 🎨 **[Behance](https://www.behance.net/omarhosaam67)**
+🌐 **[View My Portfolio](https://omarhossam67p-ctrl.github.io/)** · 🎨 **[Explore My Behance](https://www.behance.net/omarhosaam67)**
 
 ---
 
@@ -12,35 +12,36 @@ I create visual design work focused on strong composition, clear visual communic
 
 | Project | Focus |
 |---|---|
-| [The Walking Castle](https://www.behance.net/gallery/255277605/The-Walking-Castle-Surreal-Photoshop-Manipulation) | Surreal compositing & visual storytelling |
+| [The Walking Castle](https://www.behance.net/gallery/255277605/The-Walking-Castle-Surreal-Photoshop-Manipulation) | Surreal Photoshop compositing & visual storytelling |
 | [LUMA Lunch Box](https://www.behance.net/gallery/255558759/LUMA-Lunch-Box-Social-Media-Advertising-Campaign) | Product advertising campaign |
 | [The Spirit of Egypt](https://www.behance.net/gallery/255558623/The-Spirit-of-Egypt-Abu-Auf-Coffee-Packaging) | Packaging & advertising concept |
 | [Mercedes-AMG GT](https://www.behance.net/gallery/255645567/Mercedes-AMG-GT-Vertical-Typography-Masking-Poster) | Automotive poster & typography |
-| [Hot & Fresh](https://www.behance.net/gallery/255558853/Hot-Fresh-Burger-Concept-Food-Poster) | Food advertising concept |
+| [Hot & Fresh](https://www.behance.net/gallery/255558853/Hot-Fresh-Burger-Concept-Food-Poster) | Advertising poster concept |
 | [Premium Cold Coffee](https://www.behance.net/gallery/255558333/Premium-Cold-Coffee) | Product visual development |
 | [Dream. Work. Arrive.](https://www.behance.net/gallery/255558715/Dream-Work-Arrive-Conceptual-Photo-Manipulation) | Conceptual photo manipulation |
-| [Stal Global Business](https://www.behance.net/gallery/255558415/Stal-Global-Business-Branding-Concept) | Corporate print & layout |
+| [Stal Global Business](https://www.behance.net/gallery/255558415/Stal-Global-Business-Branding-Concept) | Corporate brochure & print layout |
 | [Matn Magazine](https://www.behance.net/gallery/259138477/Matn-Magazine-Cover-Back-Page-Design) | Editorial cover & back-page design |
 
-## Areas of Work
+## Core Skills
 
-- Graphic design & advertising creatives
-- Photoshop compositing and photo manipulation
-- Product visuals, campaign artwork & posters
-- Social media content design
-- Editorial, brochure and print layouts
-- Production-aware artwork and design adaptation
-- Medal & merchandise artwork preparation, including color separation and metal/enamel-aware artwork workflows
+- Graphic design and advertising creatives
+- Adobe Photoshop compositing and photo manipulation
+- Product visuals, posters, and campaign artwork
+- Social media design
+- Editorial, brochure, and print layouts
+- Visual research, composition, and typography
 
-## Tools & Skills
+## Creative Toolkit
 
-**Adobe Photoshop** · Adobe Illustrator · Adobe InDesign · Adobe Premiere Pro · Meta Ads
+**Adobe Photoshop** · Adobe Illustrator · Adobe InDesign · Adobe Premiere Pro
+
+Additional knowledge: Meta Ads and digital marketing fundamentals.
 
 ## About This Repository
 
-This repository hosts my public portfolio website. It is a visual-design portfolio—not a software-development showcase.
+This repository contains the source files for my public graphic design portfolio website. It is intended to present selected visual projects and make my work easy to explore.
 
-- **Website:** https://omarhossam67p-ctrl.github.io/
+- **Portfolio:** https://omarhossam67p-ctrl.github.io/
 - **Behance:** https://www.behance.net/omarhosaam67
 
-Open to graphic design roles, freelance collaborations, and creative projects.
+Open to graphic design opportunities, freelance projects, and creative collaborations.
