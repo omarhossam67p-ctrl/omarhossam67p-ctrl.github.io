@@ -1,8 +1,8 @@
 # Omar Hossam — Graphic Design Portfolio
 
-**Graphic Designer | Advertising Design · Photoshop Compositing · Product Visuals · Print**
+**Mid-Level Graphic Designer | Photoshop Compositing · Advertising · Product Visuals · Production Artwork · Print**
 
-I create visual design work built around strong composition, clear communication, and purposeful visual storytelling. My portfolio includes advertising concepts, product visuals, photo manipulation, posters, and editorial and print layouts.
+I create visual design work built around strong composition, clear communication, and purposeful visual storytelling. My portfolio includes advertising concepts, product visuals, photo manipulation, posters, editorial and print layouts, and production-focused artwork.
 
 🌐 **[View My Portfolio](https://omarhossam67p-ctrl.github.io/)** · 🎨 **[Explore My Behance](https://www.behance.net/omarhosaam67)**
 
@@ -22,11 +22,18 @@ I create visual design work built around strong composition, clear communication
 | [Stal Global Business](https://www.behance.net/gallery/255558415/Stal-Global-Business-Branding-Concept) | Corporate brochure & print layout |
 | [Matn Magazine](https://www.behance.net/gallery/259138477/Matn-Magazine-Cover-Back-Page-Design) | Editorial cover & back-page design |
 
+## Production Artwork Experience
+
+I also work on custom medal, coin, and metal-merchandise artwork for manufacturing. This workflow includes interpreting customer references and AI-assisted concepts, preparing Photoshop artwork, separating enamel colours and metal areas, refining details around manufacturing constraints, and preparing front/back layouts for review.
+
+A dedicated medal-design case study is currently being developed and will be added when its presentation assets are ready.
+
 ## Core Skills
 
-- Graphic design and advertising creatives
-- Adobe Photoshop compositing and photo manipulation
-- Product visuals, posters, and campaign artwork
+- Photoshop compositing, photo manipulation, masking, and retouching
+- Advertising creatives, product visuals, and campaign artwork
+- Custom medal, coin, and metal-merchandise production artwork
+- Enamel colour separation and metal-area preparation
 - Social media design
 - Editorial, brochure, and print layouts
 - Visual research, composition, and typography
@@ -39,7 +46,7 @@ Additional knowledge: Meta Ads and digital marketing fundamentals.
 
 ## About This Repository
 
-This repository contains the source files for my public graphic design portfolio website. It is intended to present selected visual projects and make my work easy to explore.
+This repository contains the source files for my public graphic design portfolio website. It presents selected visual projects and makes my work easy to explore.
 
 - **Portfolio:** https://omarhossam67p-ctrl.github.io/
 - **Behance:** https://www.behance.net/omarhosaam67
