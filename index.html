@@ -160,6 +160,17 @@ img{max-width:100%}a{color:inherit}button{font:inherit}button,a{-webkit-tap-high
 .project-link:hover,.preview-link:hover{color:var(--lime)}
 .project-link b,.preview-link b{font-size:13px;font-weight:400;color:var(--lime)}
 .preview-link{border:0;background:transparent;color:#9fa9a1;padding:0;cursor:pointer}
+/* Art-directed featured case: give the lead project an editorial, gallery-like presence. */
+.project-featured{grid-column:1/-1}
+.project-featured .project-card{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(280px,.72fr);align-items:stretch;gap:0;padding:12px}
+.project-featured .project-visual{height:100%;min-height:390px;aspect-ratio:auto}
+.project-featured .project-info{display:flex;flex-direction:column;justify-content:center;padding:clamp(25px,4vw,58px)}
+.project-featured .project-info:before{content:"FEATURED PROJECT / 01";display:block;margin-bottom:24px;color:#d7dce2;font:9px var(--mono);letter-spacing:.16em}
+.project-featured .project-meta{font-size:9px}
+.project-featured .project h3,.project-featured h3{font-size:clamp(30px,4vw,52px);line-height:.98;margin-bottom:15px}
+.project-featured .project-description{font-size:13px;max-width:380px;line-height:1.9}
+.project-featured .project-actions{margin-top:28px}
+@media(max-width:760px){.project-featured{grid-column:auto}.project-featured .project-card{display:block}.project-featured .project-visual{min-height:0;aspect-ratio:1.45}.project-featured .project-info{padding:19px 9px 12px}.project-featured .project-info:before{margin-bottom:13px;font-size:8px}.project-featured h3{font-size:28px}}
 /* About */
 .about-section{background:#0e1213}
 .about-grid{display:grid;grid-template-columns:1.07fr .93fr;gap:clamp(48px,9vw,135px);align-items:start}
@@ -317,7 +328,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 <div class="hero-layout">
 <div class="hero-copy">
 <h1 class="hero-title"><span class="title-line"><span class="title-inner outline">MAKE</span></span><span class="title-line"><span class="title-inner">IDEAS</span></span><span class="title-line"><span class="title-inner lime">VISIBLE<span class="outline">.</span></span></span></h1>
-<p class="hero-description">I turn ideas into <strong>visual experiences</strong> — blending advertising, Photoshop compositing and thoughtful design with a strong eye for detail.</p>
+<p class="hero-description">I create <strong>considered visual work</strong> across advertising, Photoshop compositing and print — bringing concept, image-making and production detail together.</p>
 <div class="hero-tags"><span>Art direction</span><span>Compositing</span><span>Advertising</span><span>Print &amp; production</span></div>
 </div>
 <div class="hero-visual" aria-label="Abstract animated three-dimensional artwork">
@@ -336,7 +347,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 </div></div>
 <main id="main">
 <section class="section section-work" id="work"><div class="wrap">
-<div class="section-heading reveal"><div><span class="eyebrow">01 / Selected work</span><h2>Made to make<br>an <span>impact.</span></h2></div><div class="work-top"><p class="work-intro">A selection of visual experiments and design projects — from product advertising to imaginative compositions and print.</p></div></div>
+<div class="section-heading reveal"><div><span class="eyebrow">01 / Selected work</span><h2>Made to make<br>an <span>impact.</span></h2></div><div class="work-top"><p class="work-intro">Selected work shaped by concept, composition and craft — spanning product advertising, surreal image-making, poster design and print.</p></div></div>
 <div class="filters reveal" id="filters" aria-label="Filter projects"></div><p class="work-count reveal" id="work-count" aria-live="polite"></p><div class="project-grid" id="project-grid"></div>
 </div></section>
 <section class="section about-section" id="about"><div class="wrap">
@@ -392,7 +403,7 @@ const total=category==='All'?projects.length:projects.filter(function(p){return 
 return '<button class="filter" type="button" data-category="'+category+'" aria-pressed="'+(index===0)+'">'+category+' <span class="filter-count">'+String(total).padStart(2,'0')+'</span></button>';
 }).join('');
 grid.innerHTML=projects.map(function(p,index){
-return '<article class="project reveal" data-category="'+p.category+'" style="--reveal-delay:'+((index%2)*95)+'ms"><div class="project-card"><button class="project-visual" type="button" data-preview="'+index+'" aria-label="Preview '+p.title+'"><img src="'+p.image+'" alt="'+p.alt+'" loading="'+(index<2?'eager':'lazy')+'" decoding="async"><span class="project-overlay">Quick preview <b>↗</b></span></button><div class="project-info"><div class="project-meta"><b>0'+(index+1)+'</b><span>'+p.category+'</span><span>'+p.kind+'</span></div><h3>'+p.title+'</h3><p class="project-description">'+p.description+'</p><div class="project-actions"><a class="project-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer">View on Behance <b>↗</b></a><button class="preview-link" type="button" data-preview="'+index+'">Preview <b>＋</b></button></div></div></div></article>';
+return '<article class="project reveal'+(index===0?' project-featured':'')+'" data-category="'+p.category+'" style="--reveal-delay:'+((index%2)*95)+'ms"><div class="project-card"><button class="project-visual" type="button" data-preview="'+index+'" aria-label="Preview '+p.title+'"><img src="'+p.image+'" alt="'+p.alt+'" loading="'+(index<2?'eager':'lazy')+'" decoding="async"><span class="project-overlay">Quick preview <b>↗</b></span></button><div class="project-info"><div class="project-meta"><b>0'+(index+1)+'</b><span>'+p.category+'</span><span>'+p.kind+'</span></div><h3>'+p.title+'</h3><p class="project-description">'+p.description+'</p><div class="project-actions"><a class="project-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer">View on Behance <b>↗</b></a><button class="preview-link" type="button" data-preview="'+index+'">Preview <b>＋</b></button></div></div></div></article>';
 }).join('');
 const cards=Array.from(grid.querySelectorAll('.project'));
 function updateCount(){
