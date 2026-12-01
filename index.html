@@ -45,6 +45,22 @@
 @keyframes fx-aura-rotate{to{rotate:360deg}}@keyframes fx-core-pulse{to{opacity:.3;transform:scale(1.5)}}@keyframes fx-type-shine{0%{background-position:150% center}100%{background-position:-110% center}}
 @media(max-width:800px){.fx-cursor-glow{display:none}.project .visual:hover{--fx-hover-lift:0px}}
 @media(prefers-reduced-motion:reduce){.chrome-orbit:before,.chrome-core:after,.hero h1 span{animation:none!important}.hero h1 span{color:#f4f1eb}.hero-content,.intro h2,.about h2,.contact h2{transform:none!important}.fx-cursor-glow{display:none}.project .visual:before{display:none}}
+</style><style id="cinematic-scroll-stage-v7">
+/* Scene composition: generous cinematic stage; movement driven by the actual viewport position. */
+.project{perspective:1300px;isolation:isolate;transform:translate3d(var(--sx,0px),var(--sy,0px),var(--sz,0px)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg)) scale(var(--ss,1));filter:brightness(var(--film-light,1));transition:filter .12s linear}
+.project .visual{box-shadow:0 30px 110px #000b,0 0 0 1px #c5d9ff1b}
+.project .visual img{transform:translate3d(0,var(--img-y,0px),0) scale(var(--film-image-scale,1.07));filter:brightness(var(--film-image-light,1)) saturate(1.04)}
+.project .info{opacity:var(--film-opacity,1);transform:translate3d(var(--film-info-x,0px),var(--info-shift,0px),0);transition:opacity .12s linear}
+.project .info h3{transition:color .25s}
+.project.is-featured-scene .info h3{color:#f5faff}
+.project .visual:after{letter-spacing:.2em}
+.intro,.about,.contact{position:relative}
+.intro:before,.about:before,.contact:before{content:"";position:absolute;left:clamp(20px,6vw,100px);top:0;height:1px;width:calc(100% - clamp(40px,12vw,200px));background:linear-gradient(90deg,transparent,#93baff85,transparent);pointer-events:none}
+.scroll-milestone{position:fixed;z-index:32;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:none}
+.scroll-milestone span{width:3px;height:24px;border-radius:2px;background:#7b9ccc49;transition:background .2s,transform .2s}
+.scroll-milestone span.active{background:#e2f3ff;transform:scaleY(1.45);box-shadow:0 0 14px #82c1ffb3}
+@media(max-width:800px){.scroll-milestone{right:6px}.scroll-milestone span{height:15px}.project .info{transform:translate3d(0,var(--info-shift,0px),0)}}
+@media(prefers-reduced-motion:reduce){.project,.project .visual img,.project .info{transform:none!important;opacity:1!important;filter:none!important}.scroll-milestone{display:none}}
 </style></head><body><div class="progress" id="progress"></div><nav class="nav"><a href="#top" class="brand">OH<span style="color:#bbd4ff">.</span></a><div class="links"><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div></nav><header class="hero" id="top"><canvas id="scene" aria-hidden="true"></canvas><div class="chrome-orbit" aria-label="Animated interlocking chrome rings"><div class="chrome-aura"></div><div class="chrome-rig"><div class="chrome-ring chrome-r1"></div><div class="chrome-ring chrome-r2"></div><div class="chrome-ring chrome-r3"></div><div class="chrome-ring chrome-r4"></div><div class="chrome-core"></div></div><div class="chrome-label">OH / MOTION IN FORM</div></div><div class="hero-content"><div class="eyebrow">INDEPENDENT VISUAL DESIGNER — CAIRO, EGYPT</div><h1><span>OMAR</span><span>HOSSAM.</span></h1><p>Ideas shaped into extraordinary visuals. Graphic design, advertising, compositing &amp; creative image-making.</p><div class="hero-actions"><a class="cta" href="#work">EXPLORE WORK ↗</a><a class="cta" href="#contact">LET'S TALK ↗</a></div></div><div class="scroll-note">SCROLL TO EXPLORE ↓</div></header><main><section class="intro wrap" id="work"><div class="eyebrow">01 / SELECTED PROJECTS</div><h2>WORK THAT<br>MOVES.</h2><p class="lead">Nine selected projects. Scroll to orbit through the work — every piece is a new scene.</p></section><section class="work wrap" id="project-grid"></section><section class="about wrap" id="about"><div class="eyebrow">02 / ABOUT</div><h2>DESIGN WITH<br>INTENTION.</h2><p>I'm Omar Hossam, a visual designer working across advertising, compositing, editorial design and experimental visual storytelling. I create striking imagery built around concept, detail and craft.</p></section><section class="contact" id="contact"><div class="wrap"><div class="eyebrow">03 / CONNECT</div><h2>LET'S MAKE<br>IT MATTER.</h2><p><a href="https://www.behance.net/omarhosaam67" target="_blank" rel="noopener noreferrer">BEHANCE ↗</a> &nbsp; <a href="https://github.com/omarhossam67p-ctrl" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></p></div></section></main><footer><span>© 2026 OMAR HOSSAM</span><span>BUILT FOR THE CURIOUS.</span></footer><div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Project preview"><button class="close" id="close" type="button">CLOSE ✕</button><img id="preview-image" alt=""><div class="caption"><strong id="preview-title"></strong> — <a id="preview-link" target="_blank" rel="noopener noreferrer">VIEW FULL CASE STUDY ↗</a></div></div><div class="motion-label">INTERACTIVE SCROLL EXPERIENCE / 3D ORBIT</div><script>
 const projects=[
 {title:'The Walking Castle',category:'Compositing',kind:'Surreal Photoshop composition',description:'A castle carried through a landscape on the back of a tortoise.',url:'https://www.behance.net/gallery/255277605/The-Walking-Castle-Surreal-Photoshop-Manipulation',image:'assets/projects/the-walking-castle.webp',alt:'A surreal landscape composition showing a castle carried on the back of a tortoise.'},
@@ -97,5 +113,40 @@ for(const c of cards){const b=c.getBoundingClientRect();if(b.bottom<0||b.top>vh)
 if(Math.abs(intended-actual)>.2)frame=requestAnimationFrame(draw)}
 function schedule(){if(!frame)frame=requestAnimationFrame(draw)}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){const glow=document.createElement('div');glow.className='fx-cursor-glow';glow.setAttribute('aria-hidden','true');document.body.appendChild(glow);let x=-600,y=-600,tx=x,ty=y,active=true;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});document.addEventListener('visibilitychange',()=>{active=!document.hidden});function move(){if(active){x+=(tx-x)*.15;y+=(ty-y)*.15;glow.style.setProperty('--fx-x',x.toFixed(1)+'px');glow.style.setProperty('--fx-y',y.toFixed(1)+'px')}requestAnimationFrame(move)}move()}
+})();
+</script><script id="cinematic-scroll-stage-v7">
+(()=>{'use strict';if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const cards=[...document.querySelectorAll('.project')];if(!cards.length)return;
+const rail=document.createElement('div');rail.className='scroll-milestone';rail.setAttribute('aria-hidden','true');rail.innerHTML=cards.map(()=>'<span></span>').join('');document.body.appendChild(rail);const markers=[...rail.children];
+let raf=0,smoothed=window.scrollY,last=smoothed;
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function update(){raf=0;const target=window.scrollY;smoothed+=(target-smoothed)*.22;const speed=clamp(smoothed-last,-38,38);last=smoothed;const h=innerHeight;let closest=0,min=Infinity;
+cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),centre=r.top+r.height*.5;
+if(Math.abs(centre-h*.5)<min){min=Math.abs(centre-h*.5);closest=i}
+if(r.bottom< -h*.5||r.top>h*1.5)return;
+const t=clamp((centre-h*.5)/(h*.82),-1.65,1.65),side=i%2===0?1:-1;
+const x=clamp(Math.sin(t*1.48)*Math.min(innerWidth*.19,235)*side,-240,240);
+const angle=clamp(-t*38*side-speed*.22,-46,46);
+const z=-Math.pow(Math.abs(t),1.2)*165;
+const scale=clamp(1-Math.abs(t)*.16,.73,1.045);
+const fade=clamp(1-Math.max(0,Math.abs(t)-.35)*.38,.53,1);
+c.style.setProperty('--sx',x.toFixed(1)+'px');
+c.style.setProperty('--sy',(Math.sin(t*1.4)*28).toFixed(1)+'px');
+c.style.setProperty('--sz',z.toFixed(1)+'px');
+c.style.setProperty('--ry',angle.toFixed(2)+'deg');
+c.style.setProperty('--rz',(t*side*2.7).toFixed(2)+'deg');
+c.style.setProperty('--ss',scale.toFixed(3));
+c.style.setProperty('--so',fade.toFixed(3));
+c.style.setProperty('--film-light',clamp(1-Math.abs(t)*.18,.75,1).toFixed(3));
+c.style.setProperty('--film-image-scale',(1.07+Math.abs(t)*.1).toFixed(3));
+c.style.setProperty('--film-image-light',clamp(1-Math.abs(t)*.13,.75,1).toFixed(3));
+c.style.setProperty('--film-opacity',clamp(1-Math.abs(t)*.36,.45,1).toFixed(3));
+c.style.setProperty('--film-info-x',(side*t*35).toFixed(1)+'px');
+});
+cards.forEach((c,i)=>c.classList.toggle('is-featured-scene',i===closest));
+markers.forEach((m,i)=>m.classList.toggle('active',i===closest));
+if(Math.abs(target-smoothed)>.12)raf=requestAnimationFrame(update)}
+function schedule(){if(!raf)raf=requestAnimationFrame(update)}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();
 })();
 </script></body></html>
