@@ -61,6 +61,20 @@
 .scroll-milestone span.active{background:#e2f3ff;transform:scaleY(1.45);box-shadow:0 0 14px #82c1ffb3}
 @media(max-width:800px){.scroll-milestone{right:6px}.scroll-milestone span{height:15px}.project .info{transform:translate3d(0,var(--info-shift,0px),0)}}
 @media(prefers-reduced-motion:reduce){.project,.project .visual img,.project .info{transform:none!important;opacity:1!important;filter:none!important}.scroll-milestone{display:none}}
+</style><style id="orbit-visible-motion-v8">
+/* Visible spatial choreography; circles no longer merely spin around their symmetrical faces. */
+.chrome-orbit{--orbit-rotate:0deg;--orbit-tilt:0deg;--orbit-raise:0px}
+.chrome-rig{animation:none!important;transform:translate3d(0,var(--orbit-raise),0) rotateX(var(--orbit-tilt)) rotateY(var(--orbit-rotate))!important;transition:none!important}
+.chrome-ring{animation:none!important;will-change:transform;transform-origin:center center;backface-visibility:visible}
+.chrome-core{animation:orbit-heartbeat 2.3s ease-in-out infinite alternate}
+.chrome-orbit .chrome-r1{border-top-width:clamp(18px,2.4vw,32px)}
+.chrome-orbit .chrome-r2{border-bottom-width:clamp(18px,2.4vw,32px)}
+.chrome-orbit .chrome-r3{border-left-width:clamp(13px,1.8vw,25px)}
+.chrome-orbit .chrome-r4{border-right-width:clamp(10px,1.4vw,20px)}
+.chrome-orbit .chrome-r1:after,.chrome-orbit .chrome-r2:after{content:"";position:absolute;left:49%;top:-9%;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 0 24px 10px #a6d8ffb0,0 0 55px #fff8}
+.chrome-orbit .chrome-r2:after{width:12px;height:12px;background:#8fc4ff}
+@keyframes orbit-heartbeat{from{box-shadow:0 0 18px #9ecbff,0 0 45px #5d91df55}to{box-shadow:0 0 42px #fff,0 0 110px #7fbaffc0}}
+@media(prefers-reduced-motion:reduce){.chrome-rig,.chrome-ring,.chrome-core{animation:none!important;transform:none!important}}
 </style></head><body><div class="progress" id="progress"></div><nav class="nav"><a href="#top" class="brand">OH<span style="color:#bbd4ff">.</span></a><div class="links"><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div></nav><header class="hero" id="top"><canvas id="scene" aria-hidden="true"></canvas><div class="chrome-orbit" aria-label="Animated interlocking chrome rings"><div class="chrome-aura"></div><div class="chrome-rig"><div class="chrome-ring chrome-r1"></div><div class="chrome-ring chrome-r2"></div><div class="chrome-ring chrome-r3"></div><div class="chrome-ring chrome-r4"></div><div class="chrome-core"></div></div><div class="chrome-label">OH / MOTION IN FORM</div></div><div class="hero-content"><div class="eyebrow">INDEPENDENT VISUAL DESIGNER — CAIRO, EGYPT</div><h1><span>OMAR</span><span>HOSSAM.</span></h1><p>Ideas shaped into extraordinary visuals. Graphic design, advertising, compositing &amp; creative image-making.</p><div class="hero-actions"><a class="cta" href="#work">EXPLORE WORK ↗</a><a class="cta" href="#contact">LET'S TALK ↗</a></div></div><div class="scroll-note">SCROLL TO EXPLORE ↓</div></header><main><section class="intro wrap" id="work"><div class="eyebrow">01 / SELECTED PROJECTS</div><h2>WORK THAT<br>MOVES.</h2><p class="lead">Nine selected projects. Scroll to orbit through the work — every piece is a new scene.</p></section><section class="work wrap" id="project-grid"></section><section class="about wrap" id="about"><div class="eyebrow">02 / ABOUT</div><h2>DESIGN WITH<br>INTENTION.</h2><p>I'm Omar Hossam, a visual designer working across advertising, compositing, editorial design and experimental visual storytelling. I create striking imagery built around concept, detail and craft.</p></section><section class="contact" id="contact"><div class="wrap"><div class="eyebrow">03 / CONNECT</div><h2>LET'S MAKE<br>IT MATTER.</h2><p><a href="https://www.behance.net/omarhosaam67" target="_blank" rel="noopener noreferrer">BEHANCE ↗</a> &nbsp; <a href="https://github.com/omarhossam67p-ctrl" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></p></div></section></main><footer><span>© 2026 OMAR HOSSAM</span><span>BUILT FOR THE CURIOUS.</span></footer><div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Project preview"><button class="close" id="close" type="button">CLOSE ✕</button><img id="preview-image" alt=""><div class="caption"><strong id="preview-title"></strong> — <a id="preview-link" target="_blank" rel="noopener noreferrer">VIEW FULL CASE STUDY ↗</a></div></div><div class="motion-label">INTERACTIVE SCROLL EXPERIENCE / 3D ORBIT</div><script>
 const projects=[
 {title:'The Walking Castle',category:'Compositing',kind:'Surreal Photoshop composition',description:'A castle carried through a landscape on the back of a tortoise.',url:'https://www.behance.net/gallery/255277605/The-Walking-Castle-Surreal-Photoshop-Manipulation',image:'assets/projects/the-walking-castle.webp',alt:'A surreal landscape composition showing a castle carried on the back of a tortoise.'},
@@ -148,5 +162,31 @@ markers.forEach((m,i)=>m.classList.toggle('active',i===closest));
 if(Math.abs(target-smoothed)>.12)raf=requestAnimationFrame(update)}
 function schedule(){if(!raf)raf=requestAnimationFrame(update)}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();
+})();
+</script><script id="orbit-visible-motion-v8">
+(()=>{'use strict';const orbit=document.querySelector('.chrome-orbit'),rig=orbit?.querySelector('.chrome-rig'),rings=orbit?[...orbit.querySelectorAll('.chrome-ring')]:[];if(!rig||rings.length!==4)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const button=document.createElement('button');button.type='button';button.className='orbit-motion-control';button.textContent=reduced?'PLAY 3D MOTION':'PAUSE 3D MOTION';button.setAttribute('aria-label','Toggle 3D sculpture motion');button.setAttribute('aria-pressed','false');button.style.cssText='position:absolute;right:9%;bottom:1%;z-index:6;background:#0a1422dd;color:#d8eaff;border:1px solid #8ba6cc;padding:10px 13px;font:10px ui-monospace,monospace;letter-spacing:.12em;pointer-events:auto;cursor:pointer';
+orbit.appendChild(button);
+let active=!reduced,phase=0,last=0,px=0,py=0,scrollTarget=scrollY,smoothed=scrollY,visible=true,frame=0;
+button.addEventListener('click',()=>{active=!active;button.textContent=active?'PAUSE 3D MOTION':'PLAY 3D MOTION';button.setAttribute('aria-pressed',String(active));if(active&&frame===0){last=0;frame=requestAnimationFrame(tick)}});
+addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*22;py=(e.clientY/innerHeight-.5)*-16},{passive:true});
+addEventListener('scroll',()=>scrollTarget=scrollY,{passive:true});
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible&&frame===0){last=0;frame=requestAnimationFrame(tick)}});
+const motion=[
+p=>`rotateX(${(64+Math.sin(p*.8)*32).toFixed(2)}deg) rotateY(${(p*72).toFixed(2)}deg) rotateZ(${(p*23).toFixed(2)}deg)`,
+p=>`rotateY(${(70+Math.cos(p*.6)*24).toFixed(2)}deg) rotateX(${(-p*63).toFixed(2)}deg) rotateZ(${(p*-17).toFixed(2)}deg)`,
+p=>`rotateX(${(28+p*55).toFixed(2)}deg) rotateY(${(55+Math.cos(p)*31).toFixed(2)}deg) rotateZ(${(-p*37).toFixed(2)}deg)`,
+p=>`rotateX(${(78+Math.sin(p)*17).toFixed(2)}deg) rotateY(${(-p*88).toFixed(2)}deg) rotateZ(${(p*29).toFixed(2)}deg)`
+];
+function tick(now){frame=0;if(!visible)return;const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(active)phase+=dt;smoothed+=(scrollTarget-smoothed)*.11;
+const progress=Math.min(smoothed/Math.max(innerHeight,1),2),p=phase;
+rig.style.setProperty('--orbit-rotate',(p*26+progress*110+px).toFixed(2)+'deg');
+rig.style.setProperty('--orbit-tilt',(14+Math.sin(p*.65)*18+py).toFixed(2)+'deg');
+rig.style.setProperty('--orbit-raise',(Math.sin(p*1.15)*19-progress*36).toFixed(2)+'px');
+rings.forEach((ring,i)=>ring.style.transform=motion[i](p+progress*.5));
+if(active||Math.abs(scrollTarget-smoothed)>.25)frame=requestAnimationFrame(tick);
+}
+frame=requestAnimationFrame(tick);
 })();
 </script></body></html>
