@@ -310,6 +310,11 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 @media(prefers-reduced-motion:reduce){.chrome-knot-canvas,.motion-toggle{display:none!important}.hero-title .title-inner{animation:none!important}}
 
 </style>
+<style id="studio-redesign">
+:root{--bg:#080808;--ink:#f3f1ed;--lime:#e9e5df;--line:rgba(255,255,255,.15);--wrap:min(1440px,calc(100% - 100px))}
+body{background:#080808} .nav{background:rgba(8,8,8,.9)} .nav-inner{height:72px}.brand-mark{transform:none;border-radius:50%}.brand-word{letter-spacing:.04em}
+.hero{min-height:720px;height:auto;max-height:none;padding:115px 0 35px;background:#090909}.hero:before{background:radial-gradient(ellipse at 76% 43%,#292a2d 0%,#101012 35%,#080808 68%)}.hero-grid{opacity:.2}.hero-inner{padding-top:0}.hero-layout{grid-template-columns:1.12fr .88fr;gap:0}.hero-title{font-size:clamp(64px,8.5vw,132px);line-height:.88;letter-spacing:-.085em;margin:30px 0 22px}.hero-title .title-line{padding-bottom:.09em}.hero-title .title-line:last-child{font-size:.68em;letter-spacing:-.07em}.hero-title .outline{-webkit-text-stroke:1px #ddd}.hero-description{font-size:16px;max-width:430px}.hero-visual{height:clamp(390px,43vw,650px)}.visual-stage{width:100%;max-width:650px}.float-chip{display:none}.visual-index{right:0;bottom:5%}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-actions a{display:inline-flex;padding:13px 19px;text-decoration:none;font-size:12px;letter-spacing:.02em;align-items:center;transition:transform .25s,background .25s}.hero-primary{background:#eee;color:#111}.hero-secondary{border:1px solid #666;color:#eee}.hero-actions a:hover{transform:translateY(-4px)}.hero-tags{margin-top:18px}.hero-tags span{border:0;padding:4px 10px 4px 0}.hero-bottom{margin-top:18px}.marquee{background:#e9e5df;padding:13px 0}.marquee-track span,.marquee-track i{color:#151515}.section{padding:90px 0}.section-work{background:#0b0b0b}.section-heading h2{font-size:clamp(48px,8vw,105px);letter-spacing:-.085em}.project-grid{gap:44px 22px}.project-card{padding:0;background:transparent;border:0;box-shadow:none!important}.project-visual{aspect-ratio:1.45;background:#161616}.project-visual img{filter:none}.project-info{padding:18px 0;transform:none}.project-featured .project-card{display:block;padding:0}.project-featured .project-visual{aspect-ratio:2.2;min-height:0;height:auto}.project-featured .project-info{padding:20px 0;display:block}.project-featured .project-info:before{margin-bottom:12px}.project-featured .project-description{max-width:680px}.project-featured .project-actions{margin-top:15px}.project h3{font-size:clamp(25px,3vw,40px)}.about-section,.process-section,.contact-section{background:#111}.service{background:#0d0d0d}.cursor-dot,.cursor-ring{display:none!important}body,a,button{cursor:auto!important}a,button{cursor:pointer!important}.js .reveal{opacity:1;transform:none}.js .reveal.is-visible{animation:studio-entry .65s both}@keyframes studio-entry{from{opacity:.45;transform:translateY(16px)}to{opacity:1;transform:none}}@media(max-width:760px){:root{--wrap:calc(100% - 36px)}.hero{padding:100px 0 24px;min-height:0}.hero-layout{grid-template-columns:1fr}.hero-title{font-size:clamp(57px,13vw,96px)}.hero-visual{height:390px;min-height:0}.section{padding:64px 0}.project-grid{gap:24px}.project-featured .project-visual{aspect-ratio:1.45}.hero-bottom{margin-top:0}}@media(prefers-reduced-motion:reduce){.js .reveal.is-visible{animation:none}.hero-title .title-inner{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -324,12 +329,12 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 <header class="hero" id="top">
 <div class="hero-grid" aria-hidden="true"></div><canvas id="particle-field" aria-hidden="true"></canvas>
 <div class="wrap hero-inner">
-<div class="hero-topline"><span class="availability-dot"></span> Independent visual designer <span aria-hidden="true">/</span> Cairo, Egypt</div>
+<div class="hero-topline"><span class="availability-dot"></span> OMAR HOSSAM <span aria-hidden="true">/</span> INDEPENDENT DESIGNER · CAIRO</div>
 <div class="hero-layout">
 <div class="hero-copy">
-<h1 class="hero-title"><span class="title-line"><span class="title-inner outline">MAKE</span></span><span class="title-line"><span class="title-inner">IDEAS</span></span><span class="title-line"><span class="title-inner lime">VISIBLE<span class="outline">.</span></span></span></h1>
+<h1 class="hero-title"><span class="title-line"><span class="title-inner outline">VISUAL</span></span><span class="title-line"><span class="title-inner">DESIGN</span></span><span class="title-line"><span class="title-inner lime">IN MOTION<span class="outline">.</span></span></span></h1>
 <p class="hero-description">I create <strong>considered visual work</strong> across advertising, Photoshop compositing and print — bringing concept, image-making and production detail together.</p>
-<div class="hero-tags"><span>Art direction</span><span>Compositing</span><span>Advertising</span><span>Print &amp; production</span></div>
+<div class="hero-actions"><a href="#work" class="hero-primary">Explore selected work ↗</a><a href="#contact" class="hero-secondary">Get in touch ↗</a></div><div class="hero-tags"><span>Art direction</span><span>Compositing</span><span>Advertising</span><span>Print &amp; production</span></div>
 </div>
 <div class="hero-visual" aria-label="Abstract animated three-dimensional artwork">
 <div class="visual-halo"></div><div class="visual-stage">
@@ -347,11 +352,11 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 </div></div>
 <main id="main">
 <section class="section section-work" id="work"><div class="wrap">
-<div class="section-heading reveal"><div><span class="eyebrow">01 / Selected work</span><h2>Made to make<br>an <span>impact.</span></h2></div><div class="work-top"><p class="work-intro">Selected work shaped by concept, composition and craft — spanning product advertising, surreal image-making, poster design and print.</p></div></div>
+<div class="section-heading reveal"><div><span class="eyebrow">01 / Selected work</span><h2>Selected<br><span>projects.</span></h2></div><div class="work-top"><p class="work-intro">Selected work shaped by concept, composition and craft — spanning product advertising, surreal image-making, poster design and print.</p></div></div>
 <div class="filters reveal" id="filters" aria-label="Filter projects"></div><p class="work-count reveal" id="work-count" aria-live="polite"></p><div class="project-grid" id="project-grid"></div>
 </div></section>
 <section class="section about-section" id="about"><div class="wrap">
-<div class="section-heading reveal"><div><span class="eyebrow">02 / A little about me</span><h2>Curiosity meets<br><span>craft.</span></h2></div><span class="section-index">THE PERSON BEHIND THE PIXELS</span></div>
+<div class="section-heading reveal"><div><span class="eyebrow">02 / A little about me</span><h2>Behind<br><span>the work.</span></h2></div><span class="section-index">THE PERSON BEHIND THE PIXELS</span></div>
 <div class="about-grid"><div class="reveal reveal-left"><p class="about-statement">I'm a graphic designer focused on <strong>advertising visuals, imaginative Photoshop compositions and print design.</strong> I enjoy turning a clear idea into a visual that feels considered, memorable and purposeful.</p><p class="about-copy">Alongside creative design, I work with production artwork for medals, coins and metal merchandise — preparing artwork, separating enamel colours and metal areas, and refining details with manufacturing in mind.</p>
 <div class="stat-row"><div class="stat"><strong>09</strong><span>Selected projects</span></div><div class="stat"><strong>04</strong><span>Creative fields</span></div><div class="stat"><strong>∞</strong><span>Ideas to explore</span></div></div></div>
 <aside class="about-side reveal reveal-right"><p class="side-label">Capabilities &amp; toolkit</p><ul class="capability-list"><li>Photoshop compositing</li><li>Advertising &amp; product visuals</li><li>Editorial &amp; print layouts</li><li>Production artwork</li><li>Visual research &amp; composition</li><li>Adobe Creative Suite</li></ul></aside></div>
