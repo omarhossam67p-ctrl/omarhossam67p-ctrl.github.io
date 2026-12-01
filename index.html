@@ -490,7 +490,7 @@ let ticking=false;function update(){ticking=false;const h=innerHeight;for(const 
 .project .project-visual{backface-visibility:hidden}
 .project-info{position:relative;z-index:2}
 }
-@media(max-width:700px){.project{--spiral-x:0px!important;--spiral-rotate:0deg!important;--spiral-scale:1!important;--spiral-z:0px!important}}
+@media(max-width:700px){.project{transform:perspective(850px) translate3d(var(--spiral-x),0,var(--spiral-z)) rotateY(var(--spiral-rotate)) scale(var(--spiral-scale))!important}}
 @media(prefers-reduced-motion:reduce){.project{transform:none!important}}
 </style>
 <script id="spiral-scroll-director">
@@ -503,10 +503,10 @@ for(let i=0;i<projects.length;i++){const p=projects[i];if(p.hidden)continue;
 const rect=p.getBoundingClientRect();if(rect.bottom< -vh*.25||rect.top>vh*1.25)continue;
 const center=rect.top+rect.height*.5;
 const t=clamp((center-vh*.5)/(vh*.9),-1.5,1.5);
-if(mobile.matches){p.style.setProperty('--spiral-x','0px');p.style.setProperty('--spiral-rotate','0deg');p.style.setProperty('--spiral-scale','1');p.style.setProperty('--spiral-z','0px');continue}
+if(mobile.matches){const side=i%2===0?1:-1;const orbit=Math.sin(t*1.45)*Math.min(innerWidth*.12,46)*side;p.style.setProperty('--spiral-x',orbit.toFixed(1)+'px');p.style.setProperty('--spiral-rotate',(-t*15*side).toFixed(1)+'deg');p.style.setProperty('--spiral-scale',(1-Math.min(Math.abs(t)*.09,.13)).toFixed(3));p.style.setProperty('--spiral-z',(-Math.abs(t)*75).toFixed(1)+'px');continue}
 const phase=i%2===0?1:-1;
-const orbit=Math.sin(t*1.35)*Math.min(innerWidth*.085,110)*phase;
-const angle=clamp(-t*18*phase-velocity*.07,-28,28);
+const orbit=Math.sin(t*1.35)*Math.min(innerWidth*.15,190)*phase;
+const angle=clamp(-t*26*phase-velocity*.07,-36,36);
 const depth=-Math.abs(t)*80;
 const scale=1-Math.min(Math.abs(t)*.065,.09);
 p.style.setProperty('--spiral-x',orbit.toFixed(1)+'px');
