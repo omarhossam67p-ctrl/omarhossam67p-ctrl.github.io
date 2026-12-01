@@ -24,14 +24,16 @@ I create visual work built around strong composition, clear communication and pu
 
 ## What the Portfolio Includes
 
+The hero loads Three.js as an ES module from jsDelivr. Its TorusKnotGeometry uses a high-metalness, clear-coated physical material and a PMREM-generated RoomEnvironment for reflections. The canvas is responsive, pauses when off-screen or when the browser tab is hidden, and can be paused manually. The rest of the portfolio remains usable if WebGL is unavailable.
+
 - Responsive layout for desktop, tablet and mobile.
-- Animated 3D-inspired hero artwork with pointer-responsive perspective.
-- Lightweight canvas particle field with pointer interaction.
+- Real-time Three.js WebGL Torus Knot hero with polished silver physical material, procedural room reflections, orbit geometry and pointer response.
+- Lightweight canvas particle field plus a separate 3D particle layer around the hero sculpture.
 - Custom desktop cursor and scroll progress indicator.
 - Scroll-triggered reveal transitions and animated marquee.
-- Project category filters and interactive 3D card tilt.
+- Project category filters, cinematic image sheen and interactive 3D card tilt.
 - Accessible project lightbox with keyboard navigation.
-- Mobile navigation, focus states and reduced-motion support.
+- Mobile navigation, focus states, a pause-motion control and reduced-motion support. The hero keeps its CSS artwork as a graceful fallback when WebGL or the CDN is unavailable.
 - SEO metadata, social preview metadata and structured person data.
 
 ## Production Artwork
@@ -59,6 +61,7 @@ A dedicated medal-design case study will be added when its presentation assets a
 .
 ├── index.html
 ├── README.md
+├── 2-index.html  # archived project data snapshot
 └── assets/
     └── projects/
         ├── the-walking-castle.webp
