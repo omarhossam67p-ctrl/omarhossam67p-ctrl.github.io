@@ -283,7 +283,7 @@ img{max-width:100%}a{color:inherit}button{font:inherit}button,a{-webkit-tap-high
 .webgl-ready .chrome-knot-canvas{opacity:1}
 .webgl-ready .stage-center{opacity:0;visibility:hidden}
 .stage-center{transition:opacity .55s ease,visibility .55s}
-.motion-toggle{position:absolute;z-index:5;left:7%;bottom:3%;display:inline-flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid rgba(230,235,241,.24);background:rgba(8,10,12,.72);color:#c7cdd5;font:9px var(--mono);letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(12px);transition:background .25s,border-color .25s,color .25s}
+.motion-toggle[hidden]{display:none}.motion-toggle{position:absolute;z-index:5;left:7%;bottom:3%;display:inline-flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid rgba(230,235,241,.24);background:rgba(8,10,12,.72);color:#c7cdd5;font:9px var(--mono);letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(12px);transition:background .25s,border-color .25s,color .25s}
 .motion-toggle:hover{background:rgba(215,220,226,.12);border-color:#e8edf2;color:#fff}
 .motion-toggle span{font-size:13px;color:#fff}
 html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
@@ -325,7 +325,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 <div class="stage-ring"></div><div class="stage-ring ring-two"></div><div class="stage-ring ring-three"></div><div class="stage-crosshair"></div>
 <canvas id="chrome-knot" class="chrome-knot-canvas" aria-hidden="true"></canvas><div class="stage-center"><div class="core-shell"></div></div>
 <div class="float-chip chip-one">Visual <b>— 01</b></div><div class="float-chip chip-two">Ideas into form <b>✳</b></div><div class="float-chip chip-three">Creative / <b>Studio</b></div>
-<div class="visual-index">OH / CHROME KNOT · WEBGL</div><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause visual motion">PAUSE MOTION <span aria-hidden="true">Ⅱ</span></button>
+<div class="visual-index">OH / CHROME KNOT · WEBGL</div><button class="motion-toggle" type="button" hidden aria-pressed="false" aria-label="Pause visual motion">PAUSE MOTION <span aria-hidden="true">Ⅱ</span></button>
 </div></div>
 </div>
 <div class="hero-bottom"><div class="hero-bottom-note">Independent by design <span>·</span> Curious by nature</div><a class="scroll-cue" href="#work"><i></i> Scroll to explore</a></div>
@@ -609,6 +609,7 @@ document.getElementById('year').textContent=String(new Date().getFullYear());
 })();
 </script>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 /* Premium 3D hero: real WebGL geometry, physical silver material and procedural reflections. */
 (async function(){
@@ -619,8 +620,8 @@ document.getElementById('year').textContent=String(new Date().getFullYear());
   if(!canvas||!stage||reduceMotion)return;
   let renderer,frame=0,visible=true,paused=false;
   try{
-    const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-    const {RoomEnvironment}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js');
+    const THREE=await import('three');
+    const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
     renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
     renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -629,12 +630,12 @@ document.getElementById('year').textContent=String(new Date().getFullYear());
     renderer.setClearColor(0x000000,0);
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(34,1,.1,100);
-    camera.position.set(0,0,5.35);
+    camera.position.set(0,0,5.8);
     const pmrem=new THREE.PMREMGenerator(renderer);
     const room=new RoomEnvironment();
     const env=pmrem.fromScene(room,.04);
     scene.environment=env.texture;
-    room.dispose();pmrem.dispose();
+    pmrem.dispose();
     scene.add(new THREE.AmbientLight(0xffffff,.45));
     const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-3,4,5);scene.add(key);
     const rim=new THREE.DirectionalLight(0xaebbd0,2.6);rim.position.set(4,-2,-3);scene.add(rim);
