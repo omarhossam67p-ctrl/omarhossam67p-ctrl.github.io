@@ -484,5 +484,40 @@ v.addEventListener('blur',()=>{v.style.setProperty('--tilt-x','0deg');v.style.se
 });
 let ticking=false;function update(){ticking=false;const h=innerHeight;for(const c of cards){const v=c.querySelector('.project-visual');if(!v||c.hidden)continue;const r=v.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const progress=(r.top+r.height/2-h/2)/h;v.style.setProperty('--kinetic-y',(-progress*17).toFixed(1)+'px')}}function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();
 })();
+</script><style id="spiral-scroll-director">
+@media(prefers-reduced-motion:no-preference){
+.project{--spiral-x:0px;--spiral-rotate:0deg;--spiral-scale:1;--spiral-z:0px;transform:perspective(1400px) translate3d(var(--spiral-x),0,var(--spiral-z)) rotateY(var(--spiral-rotate)) scale(var(--spiral-scale));transform-origin:50% 50%;will-change:transform;transition:filter .3s ease}
+.project .project-visual{backface-visibility:hidden}
+.project-info{position:relative;z-index:2}
+}
+@media(max-width:700px){.project{--spiral-x:0px!important;--spiral-rotate:0deg!important;--spiral-scale:1!important;--spiral-z:0px!important}}
+@media(prefers-reduced-motion:reduce){.project{transform:none!important}}
+</style>
+<script id="spiral-scroll-director">
+(()=>{'use strict';if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const projects=[...document.querySelectorAll('.project')];if(!projects.length)return;
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),mobile=matchMedia('(max-width:700px)');
+let target=scrollY,current=scrollY,last=current,raf=0;
+function draw(){raf=0;target=scrollY;current+=(target-current)*.19;const vh=innerHeight,velocity=clamp(current-last,-65,65);last=current;
+for(let i=0;i<projects.length;i++){const p=projects[i];if(p.hidden)continue;
+const rect=p.getBoundingClientRect();if(rect.bottom< -vh*.25||rect.top>vh*1.25)continue;
+const center=rect.top+rect.height*.5;
+const t=clamp((center-vh*.5)/(vh*.9),-1.5,1.5);
+if(mobile.matches){p.style.setProperty('--spiral-x','0px');p.style.setProperty('--spiral-rotate','0deg');p.style.setProperty('--spiral-scale','1');p.style.setProperty('--spiral-z','0px');continue}
+const phase=i%2===0?1:-1;
+const orbit=Math.sin(t*1.35)*Math.min(innerWidth*.085,110)*phase;
+const angle=clamp(-t*18*phase-velocity*.07,-28,28);
+const depth=-Math.abs(t)*80;
+const scale=1-Math.min(Math.abs(t)*.065,.09);
+p.style.setProperty('--spiral-x',orbit.toFixed(1)+'px');
+p.style.setProperty('--spiral-rotate',angle.toFixed(2)+'deg');
+p.style.setProperty('--spiral-scale',scale.toFixed(3));
+p.style.setProperty('--spiral-z',depth.toFixed(1)+'px');
+}
+if(Math.abs(target-current)>.15)raf=requestAnimationFrame(draw);
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();
+})();
 </script></body>
 </html>
