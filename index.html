@@ -162,6 +162,18 @@ html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
 
 .project{transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
 .card{transform:translateY(var(--py,0px))}
+
+/* INTERACTIVE MOTION — cursor light + magnetic links */
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,35%),rgba(255,255,255,.055),transparent 72%);
+    mix-blend-mode:screen;opacity:.9;transition:opacity .25s;
+  }
+  .nav,.hero,.marquee,main,.footer{position:relative}
+  .nav,.hero,.marquee,main,.footer{z-index:auto}
+  .nav-links a.cta,.contact-links a{transition:transform .25s ease,box-shadow .25s ease,translate .22s cubic-bezier(.2,.7,.2,1)}
+}
 </style></head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -378,6 +390,34 @@ scrollFx(sy,vh);
 requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 }
+})();
+</script>
+
+<script>
+/* POINTER MOTION — subtle light tracking and magnetic calls to action */
+(()=>{
+  const fine=matchMedia('(pointer:fine)').matches;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!fine||reduce)return;
+  let frame=0,lastX=innerWidth*.5,lastY=innerHeight*.35;
+  addEventListener('pointermove',e=>{
+    lastX=e.clientX;lastY=e.clientY;
+    if(frame)return;
+    frame=requestAnimationFrame(()=>{
+      document.documentElement.style.setProperty('--pointer-x',lastX+'px');
+      document.documentElement.style.setProperty('--pointer-y',lastY+'px');
+      frame=0;
+    });
+  },{passive:true});
+  document.querySelectorAll('.nav-links a.cta,.contact-links a').forEach(el=>{
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left-r.width/2)/r.width;
+      const y=(e.clientY-r.top-r.height/2)/r.height;
+      el.style.translate=(x*7).toFixed(1)+'px '+(y*5).toFixed(1)+'px';
+    });
+    el.addEventListener('pointerleave',()=>{el.style.translate='0 0';});
+  });
 })();
 </script>
 </body></html>
