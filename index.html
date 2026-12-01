@@ -456,5 +456,33 @@ document.getElementById('year').textContent=String(new Date().getFullYear());
 </script>
 
 <script id="scroll-choreography">(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const hero=document.querySelector('.hero'),copy=document.querySelector('.hero-copy'),visual=document.querySelector('.hero-visual'),items=[...document.querySelectorAll('.project'),...document.querySelectorAll('.section-heading')];let smooth=scrollY,raf=0;const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));function tick(){raf=0;smooth+=(scrollY-smooth)*.16;const h=innerHeight,p=clamp(smooth/h,0,1);copy.style.setProperty('--hero-shift',p*95+'px');copy.style.setProperty('--hero-alpha',String(1-p*.8));visual.style.setProperty('--scene-shift',p*145+'px');for(const el of items){const b=el.getBoundingClientRect();if(b.bottom< -100||b.top>h+100)continue;const q=clamp((h-b.top)/(h*.65),0,1),ease=1-Math.pow(1-q,3);if(el.classList.contains('project')){const image=el.querySelector('.project-visual'),info=el.querySelector('.project-info');image.style.setProperty('--image-shift',clamp((b.top-h*.45)*-.035,-16,16)+'px');image.style.setProperty('--image-scale','1.035');info.style.setProperty('--info-shift',(1-ease)*24+'px');info.style.setProperty('--info-alpha',String(.4+.6*ease));}else el.style.setProperty('--heading-shift',(1-ease)*25+'px');}if(Math.abs(scrollY-smooth)>.15)raf=requestAnimationFrame(tick)}function schedule(){if(!raf)raf=requestAnimationFrame(tick)}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule()})();</script>
-<script id="editorial-chapters">(function(){const projects=[...document.querySelectorAll('.project')];projects.forEach((p,i)=>{const label=document.createElement('div');label.className='chapter-number';label.textContent='PROJECT / '+String(i+1).padStart(2,'0');p.querySelector('.project-info').prepend(label)});if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pending=false;function draw(){pending=false;const h=innerHeight;for(const p of projects){if(p.hidden)continue;const v=p.querySelector('.project-visual'),b=v.getBoundingClientRect();const q=Math.max(0,Math.min(1,(h-b.top)/(h*.45)));v.style.setProperty('--wipe',((1-q)*(1-q)*22)+'%')}}function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule()})();</script></body>
+<script id="editorial-chapters">(function(){const projects=[...document.querySelectorAll('.project')];projects.forEach((p,i)=>{const label=document.createElement('div');label.className='chapter-number';label.textContent='PROJECT / '+String(i+1).padStart(2,'0');p.querySelector('.project-info').prepend(label)});if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pending=false;function draw(){pending=false;const h=innerHeight;for(const p of projects){if(p.hidden)continue;const v=p.querySelector('.project-visual'),b=v.getBoundingClientRect();const q=Math.max(0,Math.min(1,(h-b.top)/(h*.45)));v.style.setProperty('--wipe',((1-q)*(1-q)*22)+'%')}}function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule()})();</script><style id="art-direction-motion-v2">
+@media(prefers-reduced-motion:no-preference){
+.project-visual{position:relative;overflow:hidden;isolation:isolate;transform-style:preserve-3d;will-change:transform;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease;--tilt-x:0deg;--tilt-y:0deg;--lift:0px;transform:perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift))}
+.project-visual:hover,.project-visual:focus-visible{--lift:-9px;box-shadow:0 28px 75px #0009}
+.project-visual:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff20 48%,transparent 70%);transform:translateX(var(--shine,-130%));transition:transform .75s cubic-bezier(.2,.8,.2,1);mix-blend-mode:screen}
+.project-visual:hover:after{--shine:130%}
+.project-visual img{transition:transform .85s cubic-bezier(.16,1,.3,1),filter .7s ease;transform:translate3d(0,var(--kinetic-y,0px),0) scale(var(--kinetic-scale,1.04))}
+.project-visual:hover img{--kinetic-scale:1.115;filter:saturate(1.14) contrast(1.06)}
+.project-info{transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .65s}
+.project{transition:filter .6s ease}
+.project.motion-in .project-visual{animation:project-arrive .95s cubic-bezier(.16,1,.3,1) both}
+@keyframes project-arrive{from{opacity:.45;filter:blur(10px);translate:0 45px}to{opacity:1;filter:blur(0);translate:0 0}}
+}
+@media(hover:none){.project-visual{transform:none!important}.project-visual:after{display:none}}
+@media(prefers-reduced-motion:reduce){.project-visual,.project-visual img,.project-info{animation:none!important;transition:none!important;transform:none!important}}
+</style>
+<script id="art-direction-motion-v2">
+(()=>{'use strict';if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const cards=[...document.querySelectorAll('.project')];if(!cards.length)return;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('motion-in');io.unobserve(e.target)}}},{threshold:.12});cards.forEach(c=>io.observe(c));
+if(fine)cards.forEach(card=>{const v=card.querySelector('.project-visual');if(!v)return;let frame=0,x=0,y=0;
+v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect();x=((e.clientX-r.left)/r.width-.5)*10;y=((e.clientY-r.top)/r.height-.5)*-10;if(!frame)frame=requestAnimationFrame(()=>{frame=0;v.style.setProperty('--tilt-x',y.toFixed(2)+'deg');v.style.setProperty('--tilt-y',x.toFixed(2)+'deg')})},{passive:true});
+v.addEventListener('pointerleave',()=>{v.style.setProperty('--tilt-x','0deg');v.style.setProperty('--tilt-y','0deg')});
+v.addEventListener('blur',()=>{v.style.setProperty('--tilt-x','0deg');v.style.setProperty('--tilt-y','0deg')});
+});
+let ticking=false;function update(){ticking=false;const h=innerHeight;for(const c of cards){const v=c.querySelector('.project-visual');if(!v||c.hidden)continue;const r=v.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const progress=(r.top+r.height/2-h/2)/h;v.style.setProperty('--kinetic-y',(-progress*17).toFixed(1)+'px')}}function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();
+})();
+</script></body>
 </html>
