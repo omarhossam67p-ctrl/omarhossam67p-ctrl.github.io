@@ -77,6 +77,6 @@ A dedicated medal-design case study will be added when its presentation assets a
 - **Portfolio:** https://omarhossam67p-ctrl.github.io/
 - **Behance:** https://www.behance.net/omarhosaam67
 - **GitHub:** https://github.com/omarhossam67p-ctrl
-- **Email:** omarhossam67@gmail.com
+- **Email:** omarhossam67p@gmail.com
 
 Open to graphic design opportunities, freelance projects and creative collaborations.
