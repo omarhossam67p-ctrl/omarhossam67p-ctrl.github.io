@@ -1,10 +1,10 @@
-# Omar Hossam — Graphic Design Portfolio
+# Omar Hossam — Visual Design Portfolio
 
-**Mid-Level Graphic Designer | Photoshop Compositing · Advertising · Product Visuals · Production Artwork · Print**
+**Visual Designer | Advertising · Photoshop Compositing · Posters · Editorial & Print · Production Artwork**
 
-I create visual design work built around strong composition, clear communication, and purposeful visual storytelling. My portfolio includes advertising concepts, product visuals, photo manipulation, posters, editorial and print layouts, and production-focused artwork.
+I create visual work built around strong composition, clear communication and purposeful visual storytelling. This portfolio brings together selected advertising concepts, product visuals, photo manipulation, poster design, editorial layouts and production-focused artwork.
 
-🌐 **[View My Portfolio](https://omarhossam67p-ctrl.github.io/)** · 🎨 **[Explore My Behance](https://www.behance.net/omarhosaam67)**
+🌐 **[Visit the portfolio](https://omarhossam67p-ctrl.github.io/)** · 🎨 **[Explore Behance](https://www.behance.net/omarhosaam67)**
 
 ---
 
@@ -22,33 +22,61 @@ I create visual design work built around strong composition, clear communication
 | [Stal Global Business](https://www.behance.net/gallery/255558415/Stal-Global-Business-Branding-Concept) | Corporate brochure & print layout |
 | [Matn Magazine](https://www.behance.net/gallery/259138477/Matn-Magazine-Cover-Back-Page-Design) | Editorial cover & back-page design |
 
-## Production Artwork Experience
+## What the Portfolio Includes
 
-I also work on custom medal, coin, and metal-merchandise artwork for manufacturing. This workflow includes interpreting customer references and AI-assisted concepts, preparing Photoshop artwork, separating enamel colours and metal areas, refining details around manufacturing constraints, and preparing front/back layouts for review.
+- Responsive layout for desktop, tablet and mobile.
+- Animated 3D-inspired hero artwork with pointer-responsive perspective.
+- Lightweight canvas particle field with pointer interaction.
+- Custom desktop cursor and scroll progress indicator.
+- Scroll-triggered reveal transitions and animated marquee.
+- Project category filters and interactive 3D card tilt.
+- Accessible project lightbox with keyboard navigation.
+- Mobile navigation, focus states and reduced-motion support.
+- SEO metadata, social preview metadata and structured person data.
 
-A dedicated medal-design case study is currently being developed and will be added when its presentation assets are ready.
+## Production Artwork
+
+I also work on custom medal, coin and metal-merchandise artwork for manufacturing. This workflow includes preparing artwork, separating enamel colours and metal areas, refining details around manufacturing constraints, and preparing layouts for review.
+
+A dedicated medal-design case study will be added when its presentation assets are ready.
 
 ## Core Skills
 
-- Photoshop compositing, photo manipulation, masking, and retouching
-- Advertising creatives, product visuals, and campaign artwork
-- Custom medal, coin, and metal-merchandise production artwork
-- Enamel colour separation and metal-area preparation
-- Social media design
-- Editorial, brochure, and print layouts
-- Visual research, composition, and typography
+- Photoshop compositing, photo manipulation, masking and retouching.
+- Advertising creatives, product visuals and campaign artwork.
+- Custom medal, coin and metal-merchandise production artwork.
+- Enamel colour separation and metal-area preparation.
+- Editorial, brochure and print layouts.
+- Visual research, composition and typography.
 
 ## Creative Toolkit
 
 **Adobe Photoshop** · Adobe Illustrator · Adobe InDesign · Adobe Premiere Pro
 
-Additional knowledge: Meta Ads and digital marketing fundamentals.
+## Repository Structure
 
-## About This Repository
+```
+.
+├── index.html
+├── README.md
+└── assets/
+    └── projects/
+        ├── the-walking-castle.webp
+        ├── luma-lunch-box.webp
+        ├── the-spirit-of-egypt.webp
+        ├── mercedes-amg-gt.webp
+        ├── hot-and-fresh.webp
+        ├── premium-cold-coffee.webp
+        ├── dream-work-arrive.webp
+        ├── stal-global-business.webp
+        └── matn-magazine-cover.webp
+```
 
-This repository contains the source files for my public graphic design portfolio website. It presents selected visual projects and makes my work easy to explore.
+## Contact
 
 - **Portfolio:** https://omarhossam67p-ctrl.github.io/
 - **Behance:** https://www.behance.net/omarhosaam67
+- **GitHub:** https://github.com/omarhossam67p-ctrl
+- **Email:** omarhossam67@gmail.com
 
-Open to graphic design opportunities, freelance projects, and creative collaborations.
+Open to graphic design opportunities, freelance projects and creative collaborations.
