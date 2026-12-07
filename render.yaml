@@ -1,0 +1,16 @@
+# Two independent Render static sites, copied byte-for-byte from the original HTML files.
+# Source branch: render-love-pages. The portfolio's main branch is not changed.
+services:
+  - type: web
+    runtime: static
+    name: omar-love-rose
+    branch: render-love-pages
+    buildCommand: mkdir -p published && cp letters/rose-7c31.html published/index.html
+    staticPublishPath: ./published
+
+  - type: web
+    runtime: static
+    name: omar-love-morning
+    branch: render-love-pages
+    buildCommand: mkdir -p published && cp letters/morning-9e62.html published/index.html
+    staticPublishPath: ./published
