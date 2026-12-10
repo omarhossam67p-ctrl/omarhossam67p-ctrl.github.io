@@ -22,12 +22,13 @@ Graphic Designer · Video Editor · Junior Media Buyer
 - Cinematic burgundy and gold identity, animated typography, pointer lighting and card tilt.
 - Three.js gold monogram seal on desktop; animated CSS fallback on smaller screens.
 - Curated highlights, 10 project pages, 14 archive previews, search, filtering and accessible lightbox.
+- Full-screen artwork inspection with zoom, keyboard navigation and original image access on every project page.
 - 42-second image montage (not a video-editing showreel).
 - English and Arabic editions, manufacturing workflow overview, résumé and contact links.
 - Reduced-motion support, canonical URLs, sitemap, favicon and Person structured metadata.
 
 ## Maintenance
-`assets/studio.css` contains shared visual enhancements for both editions.
+`assets/studio.css` contains shared visual enhancements for both editions and the case studies. `assets/project-viewer.js` adds progressive-enhancement artwork inspection.
 Run the Python 3 standard-library static audit from the repository root:
 
 ```sh
