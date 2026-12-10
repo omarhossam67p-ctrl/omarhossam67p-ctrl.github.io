@@ -7,7 +7,7 @@ on:
       - 'project-*.html'
       - 'assets/**'
       - 'sitemap.xml'
-      - 'tools/audit_portfolio.py'
+      - 'tools/**'
       - '.github/workflows/portfolio-audit.yml'
   pull_request:
   workflow_dispatch:
@@ -26,3 +26,38 @@ jobs:
           python-version: '3.12'
       - run: python tools/audit_portfolio.py
       - run: node --check assets/project-viewer.js
+
+  browser-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          for i in $(seq 1 20); do curl --fail --silent http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          python tools/browser_smoke.py
+      - name: Lighthouse mobile report
+        if: always()
+        run: |
+          mkdir -p quality-reports
+          python -m http.server 8001 --bind 127.0.0.1 > /tmp/lighthouse-server.log 2>&1 &
+          for i in $(seq 1 20); do curl --fail --silent http://127.0.0.1:8001/ >/dev/null && break; sleep 1; done
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          npx --yes lighthouse@12 http://127.0.0.1:8001/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=quality-reports/lighthouse.json --quiet
+          node -e 'const r=require("./quality-reports/lighthouse.json"); for(const [k,v] of Object.entries(r.categories)) console.log(k,Math.round(v.score*100)); console.log("CLS",r.audits["cumulative-layout-shift"].numericValue)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-quality-report
+          path: quality-reports/
+          if-no-files-found: ignore
