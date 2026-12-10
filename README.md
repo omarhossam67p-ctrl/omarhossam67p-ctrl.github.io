@@ -37,6 +37,12 @@ python tools/audit_portfolio.py
 
 The audit checks public portfolio pages, local links, image alt attributes, duplicate IDs and sitemap coverage. It does not test external sites or browser rendering. GitHub Pages serves static HTML/CSS/JavaScript; Python is a development and validation tool.
 
+## Quality and performance
+- Responsive WebP previews at two sizes; full-resolution originals remain available.
+- GitHub Actions runs Python static checks, Playwright browser smoke checks and Lighthouse reporting.
+- [Visual identity and publishing guide](BRAND-GUIDE.md) documents profile consistency, domain migration and privacy-friendly analytics.
+- Browser tests target the local checkout, not a guarantee of live hosting or real-device performance.
+
 ## Production artwork
 Manufacturing-aware artwork includes metal and enamel separation, finish specifications and proofs. A dedicated client artwork gallery requires approved presentation assets.
 
