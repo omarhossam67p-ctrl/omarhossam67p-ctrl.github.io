@@ -24,6 +24,16 @@ class Page(HTMLParser):
             self.ids.add(a["id"])
         if tag == "img" and "alt" not in a:
             self.errors.append("image missing alt: " + str(a.get("src")))
+        if a.get("srcset"):
+            for entry in a["srcset"].split(","):
+                candidate = entry.strip().split()
+                if candidate:
+                    self.links.append(candidate[0])
+        if tag == "img" and (a.get("src") or "").startswith("assets/projects/"):
+            if not (a.get("width", "").isdigit() and a.get("height", "").isdigit()):
+                self.errors.append("image missing intrinsic dimensions: " + a["src"])
+        if tag == "a" and a.get("target") == "_blank" and "noopener" not in a.get("rel", "").split():
+            self.errors.append("external tab missing noopener: " + str(a.get("href")))
         for key in ("href", "src"):
             if a.get(key):
                 self.links.append(a[key])
