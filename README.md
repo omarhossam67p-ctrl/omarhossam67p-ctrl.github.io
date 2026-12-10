@@ -1,5 +1,5 @@
 # Omar Hossam — The Visual Archive
-Graphic Designer · Video Editor · Junior Media Buyer
+Graphic Designer · Video Editing · Junior Media Buying
 
 [Live portfolio](https://omarhossam67p-ctrl.github.io/) · [Arabic edition](https://omarhossam67p-ctrl.github.io/ar.html) · [Behance](https://www.behance.net/omarhosaam67)
 
