@@ -1,0 +1,38 @@
+/* Director's Cut — shared CSS, December 2026 */
+:root{--studio-gold:#d8b87c;--studio-line:#d8b87c40;--studio-ink:#100b0d;--studio-paper:#f3e9da}
+.hero{min-height:clamp(360px,49vw,590px);border-color:var(--studio-line)}
+.hero .name{font-size:clamp(30px,4.8vw,66px);letter-spacing:-.045em}
+.hero-copy h1 span{animation:studio-enter .85s cubic-bezier(.16,1,.3,1) both}
+.hero-copy h1 span:nth-child(2){animation-delay:.12s}
+.hero-copy .name{animation:studio-enter .85s .22s cubic-bezier(.16,1,.3,1) both}
+@keyframes studio-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.seal-fallback{position:relative;transform-style:preserve-3d;animation:studio-seal 7s ease-in-out infinite}
+.seal-fallback:before,.seal-fallback:after{content:"";position:absolute;inset:-9%;border:1px solid #d8b87c80;border-radius:50%;pointer-events:none;transform:rotateY(55deg)}
+.seal-fallback:after{inset:-16%;transform:rotateX(55deg);border-color:#d8b87c40}
+@keyframes studio-seal{0%,100%{transform:rotateY(-13deg) rotateX(6deg)}50%{transform:rotateY(17deg) rotateX(-6deg)}}
+.studio-feature{border-block:1px solid var(--studio-line);padding:28px 0;margin:30px 0 56px}
+.studio-feature h2,.studio-production h2{font:600 clamp(34px,5vw,68px)/1 var(--serif,Georgia);letter-spacing:-.04em;margin:10px 0 22px}
+.studio-kicker{color:var(--studio-gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.studio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.studio-pick{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--studio-line);background:#1a1215;color:var(--studio-paper);text-decoration:none;overflow:hidden;transition:border-color .25s,transform .25s}
+.studio-pick img{width:100%;aspect-ratio:1.55;object-fit:contain;background:#100b0d;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.studio-pick:hover,.studio-pick:focus-visible{border-color:var(--studio-gold);transform:translateY(-3px)}
+.studio-pick:hover img{transform:scale(1.035)}
+.studio-pick div{padding:16px;display:grid;gap:4px}
+.studio-pick strong{font-size:clamp(16px,2vw,24px);line-height:1.2}
+.studio-pick small{font-size:11px;color:var(--studio-gold)}
+.studio-production{border-block:1px solid var(--studio-line);padding:clamp(24px,5vw,64px) 0;margin:44px 0;background:radial-gradient(ellipse at 85% 0%,#69263232,transparent 60%)}
+.studio-production .studio-grid article{border:1px solid var(--studio-line);background:#1a1215;padding:22px;border-radius:0}
+.studio-production h3{font-size:23px;margin:12px 0}
+.studio-production p,.studio-note{color:#c9bba8;max-width:72ch}
+.studio-production .studio-mark{width:48px;height:48px;border:1px solid var(--studio-gold);border-radius:50%;display:grid;place-items:center;color:var(--studio-gold);font:16px monospace}
+.studio-ar{background:#100b0d;color:#f3e9da}
+.studio-ar nav{position:sticky;top:0;z-index:5;background:#100b0df5;backdrop-filter:blur(12px)}
+.studio-ar main>h1{color:#d8b87c;animation:studio-enter .8s ease both}
+.studio-ar .projects article,.studio-ar .griffon-grid a{border-color:var(--studio-line);background:#1a1215;transition:border-color .2s}
+.studio-ar .projects article:hover,.studio-ar .griffon-grid a:hover{border-color:var(--studio-gold)}
+.studio-ar .studio-grid{direction:rtl}
+.studio-ar .studio-feature h2,.studio-ar .studio-production h2{font-family:Arial,sans-serif;letter-spacing:0;line-height:1.4}
+@media(max-width:620px){.hero{min-height:0}.seal{display:grid;width:104px;justify-self:start;margin:12px 0 2px}.seal-label{font-size:7px;bottom:-8px}.studio-grid{grid-template-columns:1fr}.studio-pick{grid-template-columns:40% 1fr;grid-template-rows:auto;align-items:center}.studio-pick img{aspect-ratio:1;object-fit:contain}.studio-pick div{padding:12px}.studio-ar .studio-pick{grid-template-columns:40% 1fr}.studio-production .studio-grid article{padding:16px}.studio-feature{margin:24px 0 38px}.preview{min-width:44px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.studio-pick,.studio-pick:hover{transform:none}.studio-pick img,.studio-pick:hover img{transform:none}.hero-copy h1 span,.hero-copy .name,.seal-fallback,.studio-ar main>h1{animation:none!important}}
+.motion-off .studio-pick,.motion-off .studio-pick img{transform:none!important}
