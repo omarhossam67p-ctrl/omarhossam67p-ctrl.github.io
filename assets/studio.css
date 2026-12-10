@@ -66,3 +66,6 @@
 .studio-viewer-lock{overflow:hidden}
 @media(max-width:620px){.studio-case main>h1{font-size:clamp(39px,11vw,70px)}.studio-viewer{padding:8px}.studio-viewer-bar{justify-content:flex-start}.hero-actions .button{flex:1 1 auto}.studio-viewer-bar button,.studio-viewer-bar a{padding:8px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.studio-case *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Project contribution labels and intrinsic artwork sizes */
+.project-credits{border-inline-start:2px solid var(--studio-gold,#d8b87c);padding:8px 12px;margin:12px 0 18px;background:#d8b87c09;color:#d4c8b7;font:13px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}.project-credits p{margin:3px 0;color:inherit}.project-credits strong{color:#d8b87c;font-weight:600}.tile .project-credits{margin:0 10px 10px;font-size:11px;padding:7px 9px}.studio-case main>img{width:auto;max-width:100%;height:auto}.studio-case figure img{max-width:100%;height:auto}.studio-ar .projects img{width:100%;height:auto}.studio-ar .griffon-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}.studio-pick img{height:auto;aspect-ratio:1.55;object-fit:contain}.art img{width:100%;height:100%;object-fit:contain}@media(max-width:620px){.studio-pick img{aspect-ratio:1}.tile .project-credits{margin:0 6px 8px;font-size:10px}}
