@@ -1,0 +1,28 @@
+name: Portfolio quality checks
+on:
+  push:
+    paths:
+      - 'index.html'
+      - 'ar.html'
+      - 'project-*.html'
+      - 'assets/**'
+      - 'sitemap.xml'
+      - 'tools/audit_portfolio.py'
+      - '.github/workflows/portfolio-audit.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/audit_portfolio.py
+      - run: node --check assets/project-viewer.js
