@@ -1,12 +1,7 @@
-# Omar Hossam — Visual Design Portfolio
+# Omar Hossam — The Visual Archive
+Graphic Designer · Video Editor · Junior Media Buyer
 
-**Visual Designer | Advertising · Photoshop Compositing · Posters · Editorial & Print · Production Artwork**
-
-I create visual work built around strong composition, clear communication and purposeful visual storytelling. This portfolio brings together selected advertising concepts, product visuals, photo manipulation, poster design, editorial layouts and production-focused artwork.
-
-🌐 **[Visit the portfolio](https://omarhossam67p-ctrl.github.io/)** · 🎨 **[Explore Behance](https://www.behance.net/omarhosaam67)**
-
----
+[Live portfolio](https://omarhossam67p-ctrl.github.io/) · [Arabic edition](https://omarhossam67p-ctrl.github.io/ar.html) · [Behance](https://www.behance.net/omarhosaam67)
 
 ## Selected Projects
 
@@ -21,65 +16,28 @@ I create visual work built around strong composition, clear communication and pu
 | [Dream. Work. Arrive.](https://www.behance.net/gallery/255558715/Dream-Work-Arrive-Conceptual-Photo-Manipulation) | Conceptual photo manipulation |
 | [Stal Global Business](https://www.behance.net/gallery/255558415/Stal-Global-Business-Branding-Concept) | Corporate brochure & print layout |
 | [Matn Magazine](https://www.behance.net/gallery/259138477/Matn-Magazine-Cover-Back-Page-Design) | Editorial cover & back-page design |
+| [Griffon Webstudios](https://omarhossam67p-ctrl.github.io/project-10.html) | Five recruitment assessment concepts; not commissioned client work |
 
-## What the Portfolio Includes
+## Director's Cut
+- Cinematic burgundy and gold identity, animated typography, pointer lighting and card tilt.
+- Three.js gold monogram seal on desktop; animated CSS fallback on smaller screens.
+- Curated highlights, 10 project pages, 14 archive previews, search, filtering and accessible lightbox.
+- 42-second image montage (not a video-editing showreel).
+- English and Arabic editions, manufacturing workflow overview, résumé and contact links.
+- Reduced-motion support, canonical URLs, sitemap, favicon and Person structured metadata.
 
-The hero loads Three.js as an ES module from jsDelivr. Its TorusKnotGeometry uses a high-metalness, clear-coated physical material and a PMREM-generated RoomEnvironment for reflections. The canvas is responsive, pauses when off-screen or when the browser tab is hidden, and can be paused manually. The rest of the portfolio remains usable if WebGL is unavailable.
+## Maintenance
+`assets/studio.css` contains shared visual enhancements for both editions.
+Run the Python 3 standard-library static audit from the repository root:
 
-- Responsive layout for desktop, tablet and mobile.
-- Real-time Three.js WebGL Torus Knot hero with polished silver physical material, procedural room reflections, orbit geometry and pointer response.
-- Lightweight canvas particle field plus a separate 3D particle layer around the hero sculpture.
-- Custom desktop cursor and scroll progress indicator.
-- Scroll-triggered reveal transitions and animated marquee.
-- Project category filters, cinematic image sheen and interactive 3D card tilt.
-- Accessible project lightbox with keyboard navigation.
-- Mobile navigation, focus states, a pause-motion control and reduced-motion support. The hero keeps its CSS artwork as a graceful fallback when WebGL or the CDN is unavailable.
-- SEO metadata, social preview metadata and structured person data.
-
-## Production Artwork
-
-I also work on custom medal, coin and metal-merchandise artwork for manufacturing. This workflow includes preparing artwork, separating enamel colours and metal areas, refining details around manufacturing constraints, and preparing layouts for review.
-
-A dedicated medal-design case study will be added when its presentation assets are ready.
-
-## Core Skills
-
-- Photoshop compositing, photo manipulation, masking and retouching.
-- Advertising creatives, product visuals and campaign artwork.
-- Custom medal, coin and metal-merchandise production artwork.
-- Enamel colour separation and metal-area preparation.
-- Editorial, brochure and print layouts.
-- Visual research, composition and typography.
-
-## Creative Toolkit
-
-**Adobe Photoshop** · Adobe Illustrator · Adobe InDesign · Adobe Premiere Pro
-
-## Repository Structure
-
+```sh
+python tools/audit_portfolio.py
 ```
-.
-├── index.html
-├── README.md
-├── 2-index.html  # archived project data snapshot
-└── assets/
-    └── projects/
-        ├── the-walking-castle.webp
-        ├── luma-lunch-box.webp
-        ├── the-spirit-of-egypt.webp
-        ├── mercedes-amg-gt.webp
-        ├── hot-and-fresh.webp
-        ├── premium-cold-coffee.webp
-        ├── dream-work-arrive.webp
-        ├── stal-global-business.webp
-        └── matn-magazine-cover.webp
-```
+
+The audit checks public portfolio pages, local links, image alt attributes, duplicate IDs and sitemap coverage. It does not test external sites or browser rendering. GitHub Pages serves static HTML/CSS/JavaScript; Python is a development and validation tool.
+
+## Production artwork
+Manufacturing-aware artwork includes metal and enamel separation, finish specifications and proofs. A dedicated client artwork gallery requires approved presentation assets.
 
 ## Contact
-
-- **Portfolio:** https://omarhossam67p-ctrl.github.io/
-- **Behance:** https://www.behance.net/omarhosaam67
-- **GitHub:** https://github.com/omarhossam67p-ctrl
-- **Email:** omarhossam67p@gmail.com
-
-Open to graphic design opportunities, freelance projects and creative collaborations.
+[Portfolio](https://omarhossam67p-ctrl.github.io/) · [LinkedIn](https://www.linkedin.com/in/omar-hossam-401741433) · [Behance](https://www.behance.net/omarhosaam67)
