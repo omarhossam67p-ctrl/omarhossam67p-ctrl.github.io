@@ -1,5 +1,5 @@
 # Omar Hossam — The Visual Archive
-Graphic Designer · Video Editing · Junior Media Buying
+Graphic Designer · Advertising · Compositing · Editorial · Production Artwork
 
 [Live portfolio](https://omarhossam67p-ctrl.github.io/) · [Arabic edition](https://omarhossam67p-ctrl.github.io/ar.html) · [Behance](https://www.behance.net/omarhosaam67)
 
@@ -23,7 +23,7 @@ Graphic Designer · Video Editing · Junior Media Buying
 - Three.js gold monogram seal on desktop; animated CSS fallback on smaller screens.
 - Curated highlights, 10 project pages, 14 archive previews, search, filtering and accessible lightbox.
 - Full-screen artwork inspection with zoom, keyboard navigation and original image access on every project page.
-- 42-second image montage (not a video-editing showreel).
+- 42-second image montage of selected design projects.
 - English and Arabic editions, manufacturing workflow overview, résumé and contact links.
 - Reduced-motion support, canonical URLs, sitemap, favicon and Person structured metadata.
 
@@ -44,7 +44,7 @@ The audit checks public portfolio pages, local links, image alt attributes, dupl
 - Browser tests target the local checkout, not a guarantee of live hosting or real-device performance.
 
 ## Production artwork
-Manufacturing-aware artwork includes metal and enamel separation, finish specifications and proofs. A dedicated client artwork gallery requires approved presentation assets.
+Manufacturing-aware artwork includes metal and enamel separation, finish specifications and proofs. The production section includes an original hard enamel demonstration.
 
 ## Contact
 [Portfolio](https://omarhossam67p-ctrl.github.io/) · [LinkedIn](https://www.linkedin.com/in/omar-hossam-401741433) · [Behance](https://www.behance.net/omarhosaam67)
