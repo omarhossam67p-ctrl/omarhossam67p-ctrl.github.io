@@ -161,3 +161,20 @@
     gap: 12px;
   }
 }
+
+/* Bring the selected portfolio work closer to the introduction on phones. */
+@media (max-width: 480px) {
+  .hero .seal {
+    display: none;
+  }
+  .studio-feature {
+    margin-block: 20px 24px;
+    padding-block: 18px;
+  }
+  .studio-feature h2 {
+    margin-block: 4px 16px;
+  }
+  .studio-ar main > h1 {
+    margin-top: 20px;
+  }
+}
